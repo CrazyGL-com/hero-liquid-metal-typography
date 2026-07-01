@@ -1,0 +1,68 @@
+{
+	"name": "@crazygl/hero-liquid-metal-typography",
+	"version": "0.1.1",
+	"description": "Liquid Metal Typography — Heavy 3D headline rendered as molten chrome — letters wobble with FBM noise while staying readable, pointer creates localized ripples on the surface, and clicking triggers a quick splash… A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
+	"type": "module",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./metadata.json": "./metadata.json",
+		"./style.css": "./style.css"
+	},
+	"files": [
+		"dist",
+		"metadata.json",
+		"style.css",
+		"LICENSE"
+	],
+	"dependencies": {
+		"@crazygl/core": "^0.1.1",
+		"three": "^0.160.0"
+	},
+	"peerDependencies": {
+		"react": ">=18",
+		"react-dom": ">=18"
+	},
+	"license": "Apache-2.0",
+	"author": "ybouane",
+	"homepage": "https://crazygl.com/hero/liquid-metal-typography",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/crazygl-com/hero-liquid-metal-typography.git"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"keywords": [
+		"three",
+		"3d",
+		"typography",
+		"metal",
+		"chrome",
+		"mercury",
+		"hdri",
+		"interactive",
+		"premium",
+		"shader",
+		"liquid-metal-typography",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"webgl",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"frontend",
+		"component",
+		"canvas"
+	],
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-liquid-metal-typography/issues"
+	}
+}

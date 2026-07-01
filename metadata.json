@@ -1,0 +1,278 @@
+{
+  "name": "Liquid Metal Typography",
+  "slug": "liquid-metal-typography",
+  "version": 2,
+  "description": "Heavy 3D headline rendered as molten chrome \u2014 letters wobble with FBM noise while staying readable, pointer creates localized ripples on the surface, and clicking triggers a quick splash wavefront. Floats over an image or video backdrop with a user-selectable HDRI driving the reflections.",
+  "dependencies": [
+    "three"
+  ],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "three",
+    "3d",
+    "typography",
+    "metal",
+    "chrome",
+    "mercury",
+    "hdri",
+    "interactive",
+    "premium",
+    "shader"
+  ],
+  "category": "Premium",
+  "featured": true,
+  "dateCreated": 1780358400000,
+  "poster": "/images/heroes/liquid-metal-typography.png",
+  "install": {
+    "package": "@crazygl/hero-liquid-metal-typography"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1180,
+    "managedHeight": true,
+    "defaultHeight": 720,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "usesThree": true,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "interactive": true,
+    "supportsImages": true,
+    "supportsTransparency": false,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "heading",
+            "label": "Headline (molten chrome)",
+            "type": "textarea",
+            "default": "LIQUID",
+            "description": "The word rendered as 3D chrome. Multi-line is fine \u2014 only the first non-empty line becomes geometry. Short words (5-9 letters) read best."
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "Move your cursor across the surface to deform it. Click anywhere to send a liquid splash across the letters."
+          },
+          {
+            "id": "ctaLabel",
+            "label": "CTA Label",
+            "type": "text",
+            "default": "Discover",
+            "description": "Leave empty to hide the button."
+          },
+          {
+            "id": "onCTAClick",
+            "label": "On CTA click",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to when clicked. From code you can also pass a function \u2014 same prop name, type-detected at runtime."
+          },
+          {
+            "id": "ctaTextColor",
+            "label": "CTA text color",
+            "type": "color",
+            "default": "#06070b"
+          },
+          {
+            "id": "ctaBgColor",
+            "label": "CTA background",
+            "type": "color",
+            "default": "#f4f6fb"
+          }
+        ]
+      },
+      {
+        "label": "Geometry",
+        "fields": [
+          {
+            "id": "extrudeDepth",
+            "label": "Extrude Depth",
+            "type": "slider",
+            "default": 0.22,
+            "min": 0.05,
+            "max": 0.6,
+            "step": 0.01,
+            "description": "Z-extrusion of the letters. Bevel auto-scales with this so the chrome rim highlight always reads. Sweet spot 0.18-0.32."
+          },
+          {
+            "id": "letterSpacing",
+            "label": "Letter Spacing",
+            "type": "slider",
+            "default": 0.04,
+            "min": 0,
+            "max": 0.3,
+            "step": 0.005,
+            "description": "Extra horizontal spread per glyph. Above ~0.2 starts to read as airy / display-headline."
+          }
+        ]
+      },
+      {
+        "label": "Material",
+        "fields": [
+          {
+            "id": "chromeTint",
+            "label": "Chrome Tint",
+            "type": "color",
+            "default": "#eef2f6",
+            "description": "Base reflectance color (F0 for metallic). A slight cool tint reads as chrome; warm tints read as gold / copper."
+          },
+          {
+            "id": "wobbleAmount",
+            "label": "Wobble Amount",
+            "type": "slider",
+            "default": 0.3,
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "description": "Surface displacement magnitude (capped internally so even at 1 the surface never tears). Below 0.15 reads as still chrome; sweet spot 0.25-0.5."
+          },
+          {
+            "id": "wobbleSpeed",
+            "label": "Wobble Speed",
+            "type": "slider",
+            "default": 1,
+            "min": 0,
+            "max": 3,
+            "step": 0.01
+          }
+        ]
+      },
+      {
+        "label": "Pointer",
+        "fields": [
+          {
+            "id": "rippleStrength",
+            "label": "Ripple Strength",
+            "type": "slider",
+            "default": 0.6,
+            "min": 0,
+            "max": 1,
+            "step": 0.01
+          },
+          {
+            "id": "rippleRadius",
+            "label": "Ripple Radius",
+            "type": "slider",
+            "default": 0.3,
+            "min": 0.05,
+            "max": 1,
+            "step": 0.01
+          }
+        ]
+      },
+      {
+        "label": "Click Splash",
+        "fields": [
+          {
+            "id": "splashStrength",
+            "label": "Splash Strength",
+            "type": "slider",
+            "default": 1,
+            "min": 0,
+            "max": 2,
+            "step": 0.01
+          }
+        ]
+      },
+      {
+        "label": "Lighting",
+        "fields": [
+          {
+            "id": "rimIntensity",
+            "label": "Rim Light Intensity",
+            "type": "slider",
+            "default": 1.4,
+            "min": 0,
+            "max": 3,
+            "step": 0.01
+          },
+          {
+            "id": "envIntensity",
+            "label": "Studio Reflection",
+            "type": "slider",
+            "default": 1.2,
+            "min": 0,
+            "max": 3,
+            "step": 0.01,
+            "description": "Controls envMapIntensity on the chrome material. Drives how strongly the HDRI shows in the reflections."
+          }
+        ]
+      },
+      {
+        "label": "Environment",
+        "fields": [
+          {
+            "id": "envHdri",
+            "label": "HDRI environment",
+            "type": "media",
+            "default": "https://crazygl.com/samples/hdri1.jpg",
+            "description": "Equirectangular image used as the chrome's IBL reflection map. Pick a panorama from the gallery (or upload your own). Empty falls back to a procedural studio HDRI."
+          }
+        ]
+      },
+      {
+        "label": "Background",
+        "fields": [
+          {
+            "id": "backgroundImage",
+            "label": "Background (image or video)",
+            "type": "media",
+            "default": "https://crazygl.com/samples/nature5.avif",
+            "description": "Photo, JPG/PNG/WebP/AVIF, OR a video (mp4/webm/mov) \u2014 rendered cover-fit behind the chrome."
+          },
+          {
+            "id": "backgroundOverlay",
+            "label": "Background overlay",
+            "type": "color",
+            "default": "#000000",
+            "description": "Soft wash mixed over the background image so the chrome contrasts cleanly."
+          },
+          {
+            "id": "backgroundOverlayOpacity",
+            "label": "Overlay opacity",
+            "type": "slider",
+            "default": 0.3,
+            "min": 0,
+            "max": 1,
+            "step": 0.01
+          }
+        ]
+      },
+      {
+        "label": "Typography",
+        "fields": [
+          {
+            "id": "headingFontFamily",
+            "label": "Headline Font",
+            "type": "font",
+            "default": "Inherit",
+            "description": "Drives the 3D chrome wordmark. The actual .ttf is fetched and extruded \u2014 pick a heavy display face. \"Inherit\" uses a bundled bold sans (no network)."
+          },
+          {
+            "id": "headingFontWeight",
+            "label": "Headline Weight",
+            "type": "slider",
+            "default": 700,
+            "min": 300,
+            "max": 900,
+            "step": 100,
+            "description": "Honored for static-weight fonts; variable-only fonts parse to their default instance."
+          }
+        ]
+      }
+    ]
+  }
+}
